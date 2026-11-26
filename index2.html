@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>أرخص أدوات المطبخ - جروب خصومات وتوفير 🌸✨</title>
+  <style>
+    :root {
+      --pink-deep: #881c4b;
+      --pink-dark: #ad2861;
+      --pink-mid: #d64b84;
+      --pink-soft: #f29ec0;
+      --pink-light: #ffe6f0;
+      --pink-pale: #fff5f9;
+      --text-main: #4a0e29;
+      --text-muted: #7d254c;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Tajawal", "Cairo", system-ui, -apple-system, sans-serif;
+      color: var(--text-main);
+      min-height: 100vh;
+      padding: 24px 12px 56px;
+      background: linear-gradient(145deg, #fff0f6 0%, #ffd6e7 48%, #ffc2dc 100%);
+      overflow-x: hidden;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    /* برواز تخين متحرك للهيدر */
+    .header-frame {
+      border-radius: 28px;
+      padding: 5.5px;
+      background: linear-gradient(120deg, #c22d6b, #ff7eb3, #ffb8d6, #d6387a, #ff8ec0);
+      background-size: 260% 260%;
+      animation: thickPinkBorder 6s ease infinite;
+      box-shadow: 0 12px 28px rgba(173, 40, 97, 0.22);
+      margin-bottom: 24px;
+    }
+
+    .header-box {
+      background: linear-gradient(160deg, #ffffff 0%, #fff0f7 100%);
+      border-radius: 22.5px;
+      padding: 24px 16px 20px;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .intro-lines {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .intro-line-1 {
+      font-size: clamp(0.95rem, 3.6vw, 1.18rem);
+      font-weight: 800;
+      color: var(--pink-deep);
+      line-height: 1.65;
+    }
+
+    .intro-line-2 {
+      font-size: clamp(1rem, 3.8vw, 1.24rem);
+      font-weight: 900;
+      color: var(--pink-dark);
+      line-height: 1.65;
+    }
+
+    .divider-line {
+      width: 160px;
+      height: 3.5px;
+      margin: 0 auto 14px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, transparent, #d64b84, transparent);
+    }
+
+    .group-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: linear-gradient(135deg, #ffe0ed, #ffc7df);
+      border: 1.5px solid rgba(214, 75, 132, 0.35);
+      padding: 7px 18px;
+      border-radius: 999px;
+      font-size: 1.05rem;
+      font-weight: 900;
+      color: var(--pink-deep);
+    }
+
+    @keyframes thickPinkBorder {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+
+    /* برواز تخين متحرك لقائمة المنتجات */
+    .main-frame {
+      border-radius: 28px;
+      padding: 5.5px;
+      background: linear-gradient(135deg, #b82563, #ff7ab2, #ffbdd9, #c93272, #ff85b8);
+      background-size: 260% 260%;
+      animation: thickPinkBorder 7s ease infinite;
+      box-shadow: 0 12px 30px rgba(173, 40, 97, 0.2);
+    }
+
+    .main-card {
+      border-radius: 22.5px;
+      padding: 18px 12px;
+      background: linear-gradient(165deg, #fffafd 0%, #ffeaf3 100%);
+    }
+
+    .products {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .product-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 11px 12px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1.5px solid rgba(214, 75, 132, 0.25);
+      box-shadow: 0 3px 10px rgba(173, 40, 97, 0.06);
+      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+      width: 100%;
+    }
+
+    .product-row:hover {
+      transform: translateX(-2px);
+      background: #ffffff;
+      border-color: rgba(214, 75, 132, 0.55);
+    }
+
+    .product-info {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: clamp(0.88rem, 3.3vw, 1.04rem);
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.45;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .product-text {
+      word-break: break-word;
+    }
+
+    .product-link {
+      text-decoration: none;
+      font-size: clamp(0.8rem, 3vw, 0.9rem);
+      font-weight: 800;
+      color: #ffffff;
+      background: linear-gradient(135deg, #ad2861, #e0528e);
+      padding: 7px 14px;
+      border-radius: 999px;
+      box-shadow: 0 3px 10px rgba(173, 40, 97, 0.28);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      white-space: nowrap;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .product-link:hover {
+      opacity: 0.92;
+      transform: scale(1.04);
+    }
+
+    /* إيموجيز متحركة ناعمة */
+    .emo {
+      display: inline-block;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .emo-lg { font-size: 1.35rem; }
+    .emo-md { font-size: 1.2rem; }
+
+    .soft-bob {
+      animation: softBob 2.8s ease-in-out infinite;
+    }
+
+    .soft-tilt {
+      animation: softTilt 3.2s ease-in-out infinite;
+    }
+
+    .soft-pulse {
+      animation: softPulse 2.4s ease-in-out infinite;
+    }
+
+    @keyframes softBob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-3.5px); }
+    }
+
+    @keyframes softTilt {
+      0%, 100% { transform: rotate(0deg); }
+      35% { transform: rotate(-9deg); }
+      70% { transform: rotate(9deg); }
+    }
+
+    @keyframes softPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.16); }
+    }
+
+    /* برواز تخين متحرك للفوتر */
+    .footer-frame {
+      margin-top: 24px;
+      border-radius: 28px;
+      padding: 5.5px;
+      background: linear-gradient(120deg, #c22d6b, #ff7eb3, #ffb8d6, #d6387a);
+      background-size: 260% 260%;
+      animation: thickPinkBorder 6.5s ease infinite;
+      box-shadow: 0 10px 24px rgba(173, 40, 97, 0.18);
+    }
+
+    .footer-box {
+      background: linear-gradient(160deg, #fff5fa, #ffe3f0);
+      border-radius: 22.5px;
+      padding: 20px 16px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .disclaimer {
+      font-size: clamp(0.9rem, 3.4vw, 1.04rem);
+      font-weight: 800;
+      color: var(--pink-deep);
+      line-height: 1.6;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .footer-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, #ad2861, #d64b84);
+      color: #ffffff;
+      padding: 8px 20px;
+      border-radius: 999px;
+      font-size: 1.05rem;
+      font-weight: 900;
+      box-shadow: 0 4px 12px rgba(173, 40, 97, 0.25);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="header-frame">
+      <div class="header-box">
+        <div class="intro-lines">
+          <div class="intro-line-1">
+            <span class="emo emo-lg soft-pulse">✨</span>
+            لو عايزه تطلبي اوردر بالمهام وناقصك منتج ب ١٠-١٥ ج تضيفيه غير الادوات المدرسيه
+          </div>
+          <div class="intro-line-2">
+            <span class="emo emo-lg soft-tilt">👩‍🍳</span>
+            تعالي متلفيش ولا تحتاري جمعتلك ارخص ادوات المطبخ
+            <span class="emo emo-lg soft-bob">🍽️</span>
+          </div>
+        </div>
+        <div class="divider-line"></div>
+        <div class="group-badge">
+          <span class="emo emo-md soft-pulse">🌸</span>
+          <span>جروب خصومات وتوفير</span>
+          <span class="emo emo-md soft-pulse">💖</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-frame">
+      <div class="main-card">
+        <ul class="products">
+          <li class="product-row">
+            <div class="product-info">
+              <span class="emo emo-md soft-tilt">🔪</span>
+              <span class="product-text">سكينه ب 17ج</span>
+            </div>
+            <a class="product-link" href="https://link.amazon/A0eedV3sl" target="_blank" rel="noopener noreferrer">اللينك <span class="emo soft-bob">👇</span></a>
+          </li>
+
+          <li class="product-row">
+            <div class="product-info">
+              <span class="emo emo-md soft-bob">🧺</span>
+              <span class="product-text">سبت صغير ب 12ج</span>
+            </div>
+            <a class="product-link" href="https://link.amazon/A00Yx8P9I" target="_blank" rel="noopener noreferrer">اللينك <span class="emo soft-bob">👇</span></a>
+          </li>
+
+          <li class="product-row">
+            <div class="product-info">
+              <span class="emo emo-md soft-tilt">🍼</span>
+              <span class="product-text">فرشاه تنظيف الزجاجات ب 12ج</span>
+            </div>
+            <a class="product-link" href="https://link.amazon/B0f3RsKrZ" target="_blank" rel="noopener noreferrer">اللينك <span class="emo soft-bob">👇</span></a>
+          </li>
+
+          <li class="product-row">
+            <div class="product-info">
+              <span class="emo emo-md soft-bob">🥞</span>
+              <span class="product-text">اداه توزيع الكريب ب 13ج</span>
+            </div>
+            <a class="product-link" href="https://link.amazon/B040aQyhg" target="_blank" rel="noopener noreferrer">اللينك <span class="emo soft-bob">👇</span></a>
+          </li>
+
+          <li class="product-row">
+            <div class="product-info">
+              <span class="emo emo-md soft-tilt">☕</span>
+              <span class="product-text">حامل كنكه معدن ب 15ج</span>
+            </div>
+            <a class="product-link" href="https://link.amazon/B0g2Jx3vN" target="_blank" rel="noopener noreferrer">اللينك <span class="emo soft-bob">👇</span></a>
+          </li>
+
+          <li class="product-row">
+            <div class="product-info">
+              <span class="emo emo-md soft-bob">🍽️</span>
+              <span class="product-text">نص ك اطباق فل ب 10ج</span>
+            </div>
+            <a class="product-link" href="https://link.amazon/B0bVrtLK3" target="_blank" rel="noopener noreferrer">اللينك <span class="emo soft-bob">👇</span></a>
+          </li>
+
+          <li class="product-row">
+            <div class="product-info">
+              <span class="emo emo-md soft-tilt">🧹</span>
+              <span class="product-text">مقشه وجاروف صغير ب 20ج</span>
+            </div>
+            <a class="product-link" href="https://link.amazon/A02NMtpmm" target="_blank" rel="noopener noreferrer">اللينك <span class="emo soft-bob">👇</span></a>
+          </li>
+
+          <li class="product-row">
+            <div class="product-info">
+              <span class="emo emo-md soft-bob">🧪</span>
+              <span class="product-text">قمع سيلكون ب 11ج</span>
+            </div>
+            <a class="product-link" href="https://link.amazon/B0cmK6iLN" target="_blank" rel="noopener noreferrer">اللينك <span class="emo soft-bob">👇</span></a>
+          </li>
+
+          <li class="product-row">
+            <div class="product-info">
+              <span class="emo emo-md soft-tilt">🧂</span>
+              <span class="product-text">3ملاحه صغيره ب 18ج</span>
+            </div>
+            <a class="product-link" href="https://link.amazon/B0dicHdya" target="_blank" rel="noopener noreferrer">اللينك <span class="emo soft-bob">👇</span></a>
+          </li>
+
+          <li class="product-row">
+            <div class="product-info">
+              <span class="emo emo-md soft-pulse">🐼</span>
+              <span class="product-text">10قطع شوك بلاستيك صغيره باشكال حيوانات ب 18ج</span>
+            </div>
+            <a class="product-link" href="https://link.amazon/B0bB2ytc3" target="_blank" rel="noopener noreferrer">اللينك <span class="emo soft-bob">👇</span></a>
+          </li>
+
+          <li class="product-row">
+            <div class="product-info">
+              <span class="emo emo-md soft-tilt">🥔</span>
+              <span class="product-text">سكينه للتقطيع بشكل مموج ب 19ج</span>
+            </div>
+            <a class="product-link" href="https://link.amazon/B098YCtgM" target="_blank" rel="noopener noreferrer">اللينك <span class="emo soft-bob">👇</span></a>
+          </li>
+
+          <li class="product-row">
+            <div class="product-info">
+              <span class="emo emo-md soft-bob">🧽</span>
+              <span class="product-text">4 فوطه سلك لتنظيف المواعين ب 15ج</span>
+            </div>
+            <a class="product-link" href="https://link.amazon/B0gq0QRdO" target="_blank" rel="noopener noreferrer">اللينك <span class="emo soft-bob">👇</span></a>
+          </li>
+
+          <li class="product-row">
+            <div class="product-info">
+              <span class="emo emo-md soft-tilt">🪥</span>
+              <span class="product-text">3فرش تنظيف صغيره ب 18ج</span>
+            </div>
+            <a class="product-link" href="https://link.amazon/A03SJpZU0" target="_blank" rel="noopener noreferrer">اللينك <span class="emo soft-bob">👇</span></a>
+          </li>
+
+          <li class="product-row">
+            <div class="product-info">
+              <span class="emo emo-md soft-bob">🥒</span>
+              <span class="product-text">مقوار استانليس ب 15ج</span>
+            </div>
+            <a class="product-link" href="https://link.amazon/B038RUbNU" target="_blank" rel="noopener noreferrer">اللينك <span class="emo soft-bob">👇</span></a>
+          </li>
+
+          <li class="product-row">
+            <div class="product-info">
+              <span class="emo emo-md soft-tilt">🧼</span>
+              <span class="product-text">صبانه بلاستيك ب 15ج</span>
+            </div>
+            <a class="product-link" href="https://link.amazon/A03LjH5iu" target="_blank" rel="noopener noreferrer">اللينك <span class="emo soft-bob">👇</span></a>
+          </li>
+
+          <li class="product-row">
+            <div class="product-info">
+              <span class="emo emo-md soft-pulse">🍎</span>
+              <span class="product-text">سكينه فاكهه ب 15ج</span>
+            </div>
+            <a class="product-link" href="https://link.amazon/B0iIK7aFf" target="_blank" rel="noopener noreferrer">اللينك <span class="emo soft-bob">👇</span></a>
+          </li>
+
+          <li class="product-row">
+            <div class="product-info">
+              <span class="emo emo-md soft-bob">🧣</span>
+              <span class="product-text">5فوط ماكروفيبر للمطبخ ب 15ج</span>
+            </div>
+            <a class="product-link" href="https://link.amazon/B01fF36pX" target="_blank" rel="noopener noreferrer">اللينك <span class="emo soft-bob">👇</span></a>
+          </li>
+
+          <li class="product-row">
+            <div class="product-info">
+              <span class="emo emo-md soft-tilt">🛍️</span>
+              <span class="product-text">اكياس تغطيه بلاستيك 100قطعه ب 16ج</span>
+            </div>
+            <a class="product-link" href="https://link.amazon/A0h0ZXwzJ" target="_blank" rel="noopener noreferrer">اللينك <span class="emo soft-bob">👇</span></a>
+          </li>
+
+          <li class="product-row">
+            <div class="product-info">
+              <span class="emo emo-md soft-pulse">🔥</span>
+              <span class="product-text">3فرش لتنظيف البوتجاز ب 15ج</span>
+            </div>
+            <a class="product-link" href="https://link.amazon/B0bTTh3Vg" target="_blank" rel="noopener noreferrer">اللينك <span class="emo soft-bob">👇</span></a>
+          </li>
+
+          <li class="product-row">
+            <div class="product-info">
+              <span class="emo emo-md soft-tilt">📎</span>
+              <span class="product-text">علبه دبابيس ورق 100قطعه ب 15ج</span>
+            </div>
+            <a class="product-link" href="https://link.amazon/B046yiB6r" target="_blank" rel="noopener noreferrer">اللينك <span class="emo soft-bob">👇</span></a>
+          </li>
+
+          <li class="product-row">
+            <div class="product-info">
+              <span class="emo emo-md soft-bob">🥛</span>
+              <span class="product-text">مانعه فوران اللبن ب 20ج</span>
+            </div>
+            <a class="product-link" href="https://link.amazon/B05lTF99j" target="_blank" rel="noopener noreferrer">اللينك <span class="emo soft-bob">👇</span></a>
+          </li>
+
+          <li class="product-row">
+            <div class="product-info">
+              <span class="emo emo-md soft-tilt">🥄</span>
+              <span class="product-text">مسند معالق بلاستيك ب 18ج</span>
+            </div>
+            <a class="product-link" href="https://link.amazon/B00kYtbut" target="_blank" rel="noopener noreferrer">اللينك <span class="emo soft-bob">👇</span></a>
+          </li>
+
+          <li class="product-row">
+            <div class="product-info">
+              <span class="emo emo-md soft-bob">🥢</span>
+              <span class="product-text">مسند معالق صغير ب 13ج</span>
+            </div>
+            <a class="product-link" href="https://link.amazon/B0bBzgQoa" target="_blank" rel="noopener noreferrer">اللينك <span class="emo soft-bob">👇</span></a>
+          </li>
+        </ul>
+      </div>
+    </main>
+
+    <footer class="footer-frame">
+      <div class="footer-box">
+        <div class="disclaimer">
+          <span class="emo emo-lg soft-pulse">⚠️</span>
+          <span>الأسعار خاضعة لتخفيضات الوايت فرايداي (أكثر من 30% و 50%) ويمكن أن تتغير في أي وقت.</span>
+        </div>
+        <div class="footer-brand">
+          <span class="emo emo-md soft-tilt">🛍️</span>
+          <span>جروب خصومات وتوفير</span>
+          <span class="emo emo-md soft-pulse">💗</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
